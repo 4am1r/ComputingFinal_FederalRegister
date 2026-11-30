@@ -104,7 +104,12 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 - **Run order:** The notebook order is numbered in our repository.
 - **Data access:** The data for this analysis were last accessed on November 16, 2026, consisting of all records from January 2017 to October 2026 that included our keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text. Reconstructing the data involves creating a GET request, filtering by the keywords, and extracting the sentence(s) containing each keyword, as well as the sentences preceding and following them.
 
-## References
+
+Federal rulemaking around AI in Trump I is characterized by sector-specific terminology / jargon whereas the other administrations' words are more general. For example, the terms, cpt, hospitals, code, and cost all seem to relate to hospital billing and pricing. Moreover, in Trump I, there is also a cluster of words seemingly related to education or research such as findings, learning, application. These contrast with the leans_b column of Biden / Trump II which are characterized by more 'controversial' terms related to AI like data, training, energy, military, and cybersecurity.
+
+Biden-era AI rulemaking has a clear cluster on key areas of AI regulation like national security, export controls, and AI safety / oversight via words like cybersecurity, military, prc, bis, consumer, and disclosures. In contrast, both Trump administrations emphasize words that might indicate an incorporation of AI in the workplace / labor market such as demand, training, and employment. Lastly, in contrast to biden administration rules, Trump I and Trump II have a higher rate of addressing commenters. This could be because the shift in public perception in AI and more concerted effort by citizens to leave public comments that the rulemaker must address in final rules.
+
+The second Trump administration hard pivots into discussing the infrastructure around Artificial Intelligence and its economic value as evidenced through words like energy, demand, training, priority, executive, employment, electricity, centers, coal, and commercial. The Trump I and Biden rules lean more into more traditional data regulatory terms like cybersecurity, consumer, systems, etc.
 
 [^1]: https://www.federalregister.gov/api/v1/documents.json
     

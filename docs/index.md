@@ -104,6 +104,7 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 - **Run order:** The notebook order is numbered in our repository.
 - **Data access:** The data for this analysis were last accessed on November 16, 2026, consisting of all records from January 2017 to October 2026 that included our keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text. Reconstructing the data involves creating a GET request, filtering by the keywords, and extracting the sentence(s) containing each keyword, as well as the sentences preceding and following them.
 
+## Appendix
 
 Federal rulemaking around AI in Trump I is characterized by sector-specific terminology / jargon whereas the other administrations' words are more general. For example, the terms, cpt, hospitals, code, and cost all seem to relate to hospital billing and pricing. Moreover, in Trump I, there is also a cluster of words seemingly related to education or research such as findings, learning, application. These contrast with the leans_b column of Biden / Trump II which are characterized by more 'controversial' terms related to AI like data, training, energy, military, and cybersecurity.
 

@@ -107,10 +107,10 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 
 ## References
 
-[^1]: [https://www.federalregister.gov/api/v1/documents.json]
+[^1]: https://www.federalregister.gov/api/v1/documents.json
     
-[^2]: [github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/01_getrequest.ipynb]
+[^2]: github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/01_getrequest.ipynb
     
-[^3]: [github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/01_getrequest.ipynb]
+[^3]: https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/02_llmjudge.ipynb
     
-[^4]: [https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/data/final_validation.csv]
+[^4]: https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/data/final_validation.csv

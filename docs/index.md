@@ -23,10 +23,10 @@ As AI grows in usage, its implementation raises core concerns. As a key regulati
 
 - **Source:** Federal Register API (official record published by the National Archives)[^1], metadata and full text retrieved through Python using the public API
 - **Unit of analysis:** Individual Federal Register document
-- **Coverage:** Documents (Jan 2017 - Oct 2026) containing at least one phrase regarding artifical intelligence
+- **Coverage:** Documents (January 2017 - October 2026) containing at least one phrase regarding artificial intelligence
 - **Access and ethics:** Publicly available government documents (with many open to public comment) so there are limited ethical concerns with collecting and processing data and minimal personal or private information. However, incomplete datasets and analyses may bias the end product and lead to non-comprehensive conclusions, so we describe differences between administrations and agencies rather than claim causes.
 
-We obtained our data by creating a GET request[^2] and accessing the API by filtering for terms relating to AI. These include "artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model." We then extracted the sentence(s) from each rule mentioning AI, as well as the sentences preceding and following each mention. No data cleaning was necessary.
+We obtained our data by creating a GET request[^2] and accessing the API by filtering for terms relating to AI. These include "artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model." We then extracted the sentence(s) from each rule mentioning AI, as well as the sentences preceding and following each mention. We also labeled each rule with the administration it was enacted under. No data cleaning was necessary.
 
 ## Methods
 
@@ -64,15 +64,15 @@ Overall, 29 federal agencies published rules in the Federal Register that, in so
 
 ![Plot 7](assets/graphs/plot7.png)
 
-The Department of Health and Human Services is a signficant outlier in its count of rules mentioning AI at 65 rules, compared to the Department of Commerce (28) and Homeland Security (16).
+The Department of Health and Human Services is a significant outlier in its count of rules mentioning AI at 65 rules, compared to the Department of Commerce (28) and Homeland Security (16).
 
 ![Plot 8](assets/graphs/plot8.png)
 
-While the Department of Health and Human Services contained the most rules with text pertaining to artificial intelligence, most of its rules had only a passing mention of AI. In contrast, most of the rules regarding AI from the Department of Commerce had the effect of regulating its processes. We ran TF-IDF to see what differenciates rules by the Department of Commerce to rules from the other agencies in the top 3.
+While the Department of Health and Human Services contained the most rules with text pertaining to artificial intelligence, most of its rules had only a passing mention of AI. In contrast, most of the rules regarding AI from the Department of Commerce had the effect of regulating its processes. We ran TF-IDF to see what differentiates rules by the Department of Commerce to rules from the other agencies in the top 3.
 
 ![Chart 4](assets/graphs/agency_tfidf.png)
 
-Most of the Commerce Department's references to artifical intelligence seems to pertain to limiting foreign adversaries' access to algorithimic models used for weaponry. Commonly used words like "military", "security", and "weapons", references to China, and the high level of rules regulating artifical intelligence support this claim.
+Most of the Commerce Department's references to artificial intelligence seems to pertain to limiting foreign adversaries' access to algorithmic models used for weaponry. Commonly used words like "military", "security", and "weapons", references to China, and the high level of rules regulating artificial intelligence support this claim.
 
 ### **Validation**
 
@@ -99,11 +99,10 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 
 ## Reproducibility
 
-- **Repository:** [Link to the project repository.]
+- **Repository:** https://github.com/4am1r/ComputingFinal_FederalRegister
 - **Environment:** Run `uv sync --frozen` from the repository folder.
 - **Run order:** The notebook order is numbered in our repository.
-- **Data access:** [Explain how an authorized reader can obtain or reconstruct
-  the data.]
+- **Data access:** The data for this analysis were last accessed on November 16, 2026, consisting of all records from January 2017 to October 2026 that included our keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text. Reconstructing the data involves creating a GET request, filtering by the keywords, and extracting the sentence(s) containing each keyword, as well as the sentences preceding and following them.
 
 ## References
 

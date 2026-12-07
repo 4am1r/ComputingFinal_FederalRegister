@@ -7,12 +7,12 @@ your question, evidence, interpretation, and limitations.
 
 ## Project overview
 
-- **Research question:** Since 2020, how have the Trump and Biden administrations approached utilizing and (de)regulating Artificial Intelligence and interrelated industries in the following areas: Labor, Defense, and Environment?
+- **Research question:** How does the language describing artificial intelligence in rules in the Federal Register differ across presidential administrations and federal agencies, and does it lean more toward regulating or promoting AI?
 - **Team members:** Aamir Haq, Jasmeet Khamba, AJ Jiang
-- **Unit of analysis:** Individual document from Federal Register (?)
+- **Unit of analysis:** Individual rule from Federal Register
 - **Data source:** Federal Register
-- **Main result:** [Complete this after the analysis.]
-- **Important limitation:** [Complete this as soon as you identify one.]
+- **Main result:** There are observable differences in how artificial intelligence is described among agencies. A majority of the Department of Commerce's policies passed regarding AI are a means to regulate its development, a characteristic not shared among all agencies.
+- **Important limitation:** The strict filtering in keyword searching may miss rules that do not contain our chosen keywords, yet still have implications for AI policy as a whole. Furthermore, since we only extracted 500 characters preceding and following each keyword, a rule labeled as a “passing mention” may still impact AI policy if the actual regulatory decision occurs several paragraphs after the keyword reference.
 
 ## Start here
 
@@ -32,7 +32,6 @@ Every teammate then:
    ```bash
    uv sync --frozen
    ```
-
 5. selects the `.venv` environment as the Python interpreter and notebook
    kernel in VS Code.
 
@@ -158,19 +157,19 @@ not blindly choose “ours” or “theirs.”
 
 Complete this section during the repository-setup lab.
 
-- **Who may merge pull requests?** [Decision]
-- **Who currently owns each notebook?** [Decision]
+- **Who may merge pull requests?** Any member besides whoever made the request.
+- **Who currently owns each notebook?** AJ: Analysis by Administration; Aamir: Analysis by Agency; Jasmeet: Analysis by Label
 - **Where will the team record tasks?** [Decision]
 - **How will the team review code it did not write?** [Decision]
 - **What is the next task, and who owns it?** [Decision]
 
 ## Data and privacy
 
-- **Source and access method:** [URL, API, archive, or other source]
-- **Coverage:** [Dates, filters, sample, and exclusions]
+- **Source and access method:** Federal Register API, at [www.federalregister.gov/api/v1/documents.json](https://www.federalregister.gov/api/v1/documents.json).
+- **Coverage:** All rules from January 2017 to October 2026 that included AI-related keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text.
 - **What may be committed:** [Small public files, derived files, or none]
-- **What must stay outside GitHub:** [Restricted, identifying, or large files]
-- **How a new reader can obtain or reconstruct the data:** [Instructions]
+- **What must stay outside GitHub:** Individual .venv files containing API keys, and entire rules without keyword filtering
+- **How a new reader can obtain or reconstruct the data:** Follow 01_getrequest.ipynb notebook in repository
 
 Never commit passwords, API keys, tokens, `.env` files, private data, or files
 you do not have permission to share. The template ignores `data/raw/` and
@@ -234,9 +233,9 @@ archival copy and offline backup; it is not a separate report.
 - [ ] The README gives the actual run order.
 - [ ] Important notebooks run from top to bottom in a fresh kernel.
 - [ ] Scripts can be run from the repository folder with their documented
-      command.
+  command.
 - [ ] The website includes the required research, evidence, interpretation,
-      limitation, reproducibility, and reference sections.
+  limitation, reproducibility, and reference sections.
 - [ ] Figures and reported values match the notebooks and scripts.
 - [ ] The GitHub Pages URL works in a signed-out browser.
 - [ ] A PDF snapshot of the website is ready as a presentation backup.

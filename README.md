@@ -1,18 +1,13 @@
 # Final project: Federal Register AI Policy
 
-Use this repository for your COMPSS 211A team project. Replace the bracketed
-prompts as your project develops. A reader should eventually be able to use
-this README to reproduce your work and use the project website to understand
-your question, evidence, interpretation, and limitations.
-
 ## Project overview
 
 - **Research question:** How does the language describing artificial intelligence in rules in the Federal Register differ across presidential administrations and federal agencies, and does it lean more toward regulating or promoting AI?
 - **Team members:** Aamir Haq, Jasmeet Khamba, AJ Jiang
 - **Unit of analysis:** Individual rule from Federal Register
 - **Data source:** Federal Register
-- **Main result:** There are observable differences in how artificial intelligence is described among agencies. A majority of the Department of Commerce's policies passed regarding AI are a means to regulate its development, a characteristic not shared among all agencies.
-- **Important limitation:** The strict filtering in keyword searching may miss rules that do not contain our chosen keywords, yet still have implications for AI policy as a whole. Furthermore, since we only extracted 500 characters preceding and following each keyword, a rule labeled as a “passing mention” may still impact AI policy if the actual regulatory decision occurs several paragraphs after the keyword reference.
+- **Main result:** We find observable differences across presidential administrations and federal agencies in whether they promote or regulate AI. However, we present this finding as an associational rather than a causal claim, as many factors can influence the passage of AI policy at a given time.
+- **Important limitation:** Strict keyword filtering risks excluding AI-relevant rules that lack the exact search terms. Furthermore, the 500-character extraction window may misclassify impactful rules as 'passing mentions' when key regulatory decisions occur further down in the document.
 
 ## Start here
 
@@ -167,8 +162,8 @@ Complete this section during the repository-setup lab.
 
 - **Source and access method:** Federal Register API, at [www.federalregister.gov/api/v1/documents.json](https://www.federalregister.gov/api/v1/documents.json).
 - **Coverage:** All rules from January 2017 to October 2026 that included AI-related keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text.
-- **What may be committed:** [Small public files, derived files, or none]
-- **What must stay outside GitHub:** Individual .venv files containing API keys, and entire rules without keyword filtering
+- **What may be committed:** Datasets obtained through GET request
+- **What must stay outside GitHub:** Individual .env files containing API keys, and entire rules without keyword filtering
 - **How a new reader can obtain or reconstruct the data:** Follow 01_getrequest.ipynb notebook in repository
 
 Never commit passwords, API keys, tokens, `.env` files, private data, or files
@@ -181,11 +176,11 @@ commit.
 Complete this section as the analysis develops.
 
 - **Main finding:** [Result with the relevant unit, count, or metric]
-- **Evidence:** [Notebook, figure, or table that supports it]
-- **Validation:** [Check, baseline, comparison, or inspected examples]
-- **Limitations:** [Where the evidence or method can fail]
-- **Strongest claim supported:** [A bounded conclusion]
-- **Claim not supported:** [A tempting conclusion the project cannot make]
+- **Evidence:** 04b_Analysis_by_Administration.ipynb
+- **Validation:** The human labelers agreed most of the time, ranging between 73-80%. The agreement looked the best between Coder 1 and Coder 2 (agreement = 0.8, kappa = 0.69) and Coder 3 and Gemini (agreement = 0.8, kappa = 0.62). Gemini didn't do as well with the other two coders, agreeing 60-67% of the time (kappa = 0.38-0.43).
+- **Limitations:** The strict filtering in keyword searching may miss rules that do not contain our chosen keywords, yet still have implications for AI policy as a whole. Furthermore, since we only extracted 500 characters preceding and following each keyword, a rule labeled as a “passing mention” may still impact AI policy if the actual regulatory decision occurs several paragraphs after the keyword reference.
+- **Strongest claim supported:** There are observable differences in how artificial intelligence is described among agencies. A majority of the Department of Commerce's policies passed regarding AI are a means to regulate its development, a characteristic not shared among all agencies.
+- **Claim not supported:** As AI rapidly advances in its development and capability, the policy distinctions between presidential administrations may be better explained by AI's stage of development at the time, rather than each administration's actual sentiment toward AI. More analysis outside of Federal Register rules is needed to determine the differing sentiments of presidential administrations on AI (for instance, through presidential speeches).
 
 ## Final project website
 

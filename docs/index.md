@@ -30,7 +30,13 @@ We obtained our data by creating a GET request[^2] and accessing the API by filt
 
 ## Methods
 
-Upon obtaining our data, we read through a sample of the documents to determine how AI was generally discussed in the context of these rules. We identified and defined in a codebook three clear categories that each rule could be classified under: promoting the usage and implementation of AI, regulating AI's rollout and development, and merely mentioning AI with no clear policy decision being taken. We used an LLM as a judge, where Gemini read the passages in which the rules mentioned AI and identified each as either "promoting," "regulating," or having a "passing mention" of AI[^3]. We also read and manually labeled a sample of the same rules to verify Gemini’s labels[^4].
+1. **Validated GET request accuracy.** We read a sample of the documents to make sure GET request extracted rules properly, as well as determining how AI was generally discussed in the context of these rules.
+2. **Defined labels.** We identified and defined in a codebook three clear categories that each rule could be classified under:
+   - **Regulate**: The rule adds limits, oversight, or protections for AI (for example: addressing risks, harms, bias, safety, or privacy, or setting rules for how AI may be used).
+   - **Promote**: The rule encourages more use of AI (for example: funding AI, or pointing to its benefits, efficiency, or innovation) or demonstrates how federal agencies are already using or plans to use AI in the future.
+   - **Passing mention**: The rule mentions AI without imposing or lifting government restrictions and passing any positive / negative use of AI (for example: listing AI among other technologies or acknowledging a public comment regarding AI).
+3. **Used LLM-as-judge.** Gemini read the passages in which the rules mentioned AI and identified each as either "promoting," "regulating," or having a "passing mention" of AI[^3].
+4. **Validated the results.** We read and manually labeled a sample of the same rules to verify Gemini’s labels[^4].
 
 ## Findings
 

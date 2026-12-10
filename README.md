@@ -176,7 +176,7 @@ commit.
 Complete this section as the analysis develops.
 
 - **Main finding:** [Result with the relevant unit, count, or metric]
-- **Evidence:** 04b_Analysis_by_Administration.ipynb
+- **Evidence:** [Notebook, figure, or table that supports it]
 - **Validation:** The human labelers agreed most of the time, ranging between 73-80%. The agreement looked the best between Coder 1 and Coder 2 (agreement = 0.8, kappa = 0.69) and Coder 3 and Gemini (agreement = 0.8, kappa = 0.62). Gemini didn't do as well with the other two coders, agreeing 60-67% of the time (kappa = 0.38-0.43).
 - **Limitations:** The strict filtering in keyword searching may miss rules that do not contain our chosen keywords, yet still have implications for AI policy as a whole. Furthermore, since we only extracted 500 characters preceding and following each keyword, a rule labeled as a “passing mention” may still impact AI policy if the actual regulatory decision occurs several paragraphs after the keyword reference.
 - **Strongest claim supported:** There are observable differences in how artificial intelligence is described among agencies. A majority of the Department of Commerce's policies passed regarding AI are a means to regulate its development, a characteristic not shared among all agencies.

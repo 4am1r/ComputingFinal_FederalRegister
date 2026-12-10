@@ -62,7 +62,7 @@ Across all three presidential administrations, roughly 58% to 66% of federal Fin
 
 ![Plot 5](assets/graphs/plot_admin.png)
 
-While passing mentions make up the bulk of AI-related rules (117 total), substantive rulemaking splits sharply along administrative lines. The Biden administration accounts for the overwhelming majority of regulatory rules, whereas Trump II leads in rules which "promote" AI despite having far less time in office. To further investigate how each administration approaches AI policy, we used TF-IDF to identify the distinct terminology that defines their respective regulations.
+While passing mentions make up the bulk of AI-related rules (117 total), substantive rulemaking splits sharply along administrative lines. The Biden administration accounts for the overwhelming majority of regulatory rules, whereas Trump II leads in rules which "promote" AI despite having far less time in office. To further investigate how each administration approaches AI policy, we used TF-IDF to identify the distinct terminology that defines their respective attitudes towards AI.
 
 | Trump I      | Biden + Trump II |
 | :----------- | :--------------- |
@@ -179,10 +179,10 @@ The human labelers agreed most of the time, ranging between 73-80%. The agreemen
 Guessing "passing mention" every time will get an accuracy of 44.8% (13/29). Gemini instead will get it right 72.4% of the time, with kappa = 0.532.
 
 | **Human Majority / Gemini Label** | **Passing mention** | **Promote** | **Regulate** |
-| :-------------------------------------- | :-----------------------: | :---------------: | :----------------: |
-| **Passing mention**               |            13            |         0         |         0         |
-| **Promote**                       |             3             |         7         |         1         |
-| **Regulate**                      |             3             |         1         |         1         |
+| --------------------------------------- | ------------------------- | ----------------- | ------------------ |
+| **Passing mention**               | 13                        | 0                 | 0                  |
+| **Promote**                       | 3                         | 7                 | 1                  |
+| **Regulate**                      | 3                         | 1                 | 1                  |
 
 Gemini correctly classified all passing mention labels (recall = 1). However, it overclassified them, appearing to be overly conservative with the promote and regulate labels (passing mention precision = 0.68). You can see the confusion table with a stacked bar chart.
 
@@ -202,10 +202,10 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 - **Run order:** The notebook order is numbered in our repository.
 - **Data access:** The data for this analysis were last accessed on November 16, 2026, consisting of all records from January 2017 to October 2026 that included our keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text. Reconstructing the data involves creating a GET request, filtering by the keywords, and extracting the sentence(s) containing each keyword, as well as 500 characters preceding and following them.
 
-[^1]: https://www.federalregister.gov/api/v1/documents.json
+[^1]: [Federal Register Documents API](https://www.federalregister.gov/api/v1/documents.json)
     
-[^2]: github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/01_getrequest.ipynb
+[^2]: [01_getrequest.ipynb — Data Collection Script](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/01_getrequest.ipynb)
     
-[^3]: https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/02_llmjudge.ipynb
+[^3]: [02_llmjudge.ipynb — LLM Classification Script](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/02_llmjudge.ipynb)
     
-[^4]: https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/data/final_validation.csv
+[^4]: [final_validation.csv — Validation Dataset](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/data/final_validation.csv)

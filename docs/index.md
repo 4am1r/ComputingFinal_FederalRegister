@@ -197,10 +197,12 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 
 ## Reproducibility
 
-- **Repository:** https://github.com/4am1r/ComputingFinal_FederalRegister
+- **Repository:** [https://github.com/4am1r/ComputingFinal_FederalRegister](https://github.com/4am1r/ComputingFinal_FederalRegister)
 - **Environment:** Run `uv sync --frozen` from the repository folder.
-- **Run order:** The notebook order is numbered in our repository.
-- **Data access:** The data for this analysis were last accessed on November 16, 2026, consisting of all records from January 2017 to October 2026 that included our keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text. Reconstructing the data involves creating a GET request, filtering by the keywords, and extracting the sentence(s) containing each keyword, as well as 500 characters preceding and following them.
+- **Run order:** Numbered in *scripts* folder in repository:
+  1. *01_getrequest*, to obtain data from the Federal Register API
+  2. *02_llmlabelrun*, to clean data and run LLM-as-judge labeling using Gemini
+- **Data access:** The data for this analysis were last accessed on November 16, 2026, consisting of all records from January 2017 to October 2026 that included our keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text. Reconstructing the data involves following the *scripts* folder in the repository (creating a GET request, filtering by the keywords, and extracting the sentence(s) containing each keyword, as well as 500 characters preceding and following them).
 
 [^1]: [Federal Register Documents API](https://www.federalregister.gov/api/v1/documents.json)
     

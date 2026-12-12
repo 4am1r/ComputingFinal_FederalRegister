@@ -96,8 +96,6 @@ short, readable notebook is better than a script nobody on the team
 understands. When you do create a script, first make the code work in a
 notebook, simplify it, and make sure another teammate can explain what it does.
 
-**COMMENT**: We left the files in the scripts folder as .ipynb, as they are only ran once and require some level of explanation.
-
 ## Suggested project workflow
 
 A simple notebook-first workflow is:
@@ -120,6 +118,8 @@ Replace this example with your actual files:
 4. 03a_Analysis_by_Agency.ipynb (notebooks)
 5. 03a_Analysis_by_Label.ipynb(notebooks)
 6. 04_Validation.ipynb (notebooks)
+
+**COMMENT**: We left the files in the scripts folder as .ipynb types as they are only ran once (to obtain the data and use LLM-as-judge processes), and extra context through text chunks is helpful for reproducibility. The files in the notebook folder contain analysis text chunks, so they require being kept as .ipynb files.
 
 ## Working together with GitHub
 

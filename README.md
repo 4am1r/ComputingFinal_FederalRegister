@@ -164,7 +164,7 @@ Complete this section during the repository-setup lab.
 
 ## Data and privacy
 
-- **Source and access method:** Federal Register API, at [www.federalregister.gov/api/v1/documents.json](https://www.federalregister.gov/api/v1/documents.json).
+- **Source and access method:** Federal Register API, at [www.federalregister.gov/api/v1/documents.json](https://www.federalregister.gov/api/v1/documents.json); accessed through a GET request.
 - **Coverage:** All rules from January 2017 to October 2026 that included AI-related keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text.
 - **What may be committed:** Datasets obtained through GET request
 - **What must stay outside GitHub:** Individual .env files containing API keys, and entire rules without keyword filtering
@@ -224,6 +224,11 @@ instructional team early for a sanitized or offline alternative.
 
 Before presenting, print or export the website to PDF. This is only an
 archival copy and offline backup; it is not a separate report.
+
+### Final Individual Contributions
+**Aamir Haq**: Led Analysis by Agency, as well as website and repository organization.
+**Angela (AJ) Jiang**: Led Analysis by Administraion and Validation, as well as conducted LLM labeling
+**Jasmeet Khamba**: Led Analysis by Label, as well as created scripts for GET request and LLM labeling
 
 ## Before submitting
 

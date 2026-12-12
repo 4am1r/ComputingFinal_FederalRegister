@@ -96,6 +96,8 @@ short, readable notebook is better than a script nobody on the team
 understands. When you do create a script, first make the code work in a
 notebook, simplify it, and make sure another teammate can explain what it does.
 
+**COMMENT**: We left the files in the scripts folder as .ipynb, as they are only ran once and require some level of explanation.
+
 ## Suggested project workflow
 
 A simple notebook-first workflow is:
@@ -112,10 +114,12 @@ A simple notebook-first workflow is:
 
 Replace this example with your actual files:
 
-1. `[data-access step or script]`
-2. `[preparation notebook or script]`
-3. `[analysis notebook]`
-4. `[figure or table step]`
+1. 01_get_request.ipynb (scripts)
+2. 02_llmlabelrun.ipynb (scripts)
+3. 03a_Analysis_by_Administration.ipynb (notebooks)
+4. 03a_Analysis_by_Agency.ipynb (notebooks)
+5. 03a_Analysis_by_Label.ipynb(notebooks)
+6. 04_Validation.ipynb (notebooks)
 
 ## Working together with GitHub
 

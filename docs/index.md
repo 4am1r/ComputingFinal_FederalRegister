@@ -62,7 +62,7 @@ Across all three presidential administrations, roughly 58% to 66% of federal Fin
 
 ![Plot 5](assets/graphs/plot_admin.png)
 
-While passing mentions make up the bulk of AI-related rules (117 total), substantive rulemaking splits sharply along administrative lines. The Biden administration accounts for the overwhelming majority of regulatory rules, whereas Trump II leads in rules which "promote" AI despite having far less time in office. To further investigate how each administration approaches AI policy, we used TF-IDF to identify the distinct terminology that defines their respective attitudes towards AI.
+While passing mentions make up the bulk of AI-related rules (137 total), substantive rulemaking splits sharply along administrative lines. The Biden administration accounts for the overwhelming majority of regulatory rules, whereas Trump II leads in rules which "promote" AI despite having far less time in office. To further investigate how each administration approaches AI policy, we used TF-IDF to identify the distinct terminology that defines their respective attitudes towards AI.
 
 | Trump I      | Biden + Trump II |
 | :----------- | :--------------- |
@@ -193,7 +193,7 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
 - **Strongest claim supported:** There are observable differences in how artificial intelligence is described among agencies. A majority of the Department of Commerce's policies passed regarding AI are a means to regulate its development, a characteristic not shared among all agencies.
 - **Claim not supported:** As AI rapidly advances in its development and capability, the policy distinctions between presidential administrations may be better explained by AI's stage of development at the time, rather than each administration's actual sentiment toward AI. More analysis outside of Federal Register rules is needed to determine the differing sentiments of presidential administrations on AI (for instance, through presidential speeches).
 - **Important limitations:** The strict filtering in keyword searching may miss rules that do not contain our chosen keywords, yet still have implications for AI policy as a whole. Furthermore, since we only extracted 500 characters preceding and following each keyword, a rule labeled as a “passing mention” may still impact AI policy if the actual regulatory decision occurs several paragraphs after the keyword reference.
-- **Social-science implications:** At the onset of the artificial intelligence age, it's important to examine how the government is responding to AI's growth, either by surrounding it with safeguards or facilitating its rollout. We find that a majority of rules mentioning AI merely reference it without promoting or regulating it, showing how federal rulemaking remains largely incremental even as AI adoption accelerates outside of government. 38% of Federal Register rules mention AI only by means of a public comment, showing how citizens are main drivers of the federal conversation around AI.
+- **Social-science implications:** At the onset of the artificial intelligence age, it's important to examine how the government is responding to AI's growth, either by surrounding it with safeguards or facilitating its rollout. We find that a majority of rules mentioning AI merely reference it without promoting or regulating it, showing how federal rulemaking remains largely incremental even as AI adoption accelerates outside of government. 36% of Federal Register rules mention AI only by means of a public comment, showing how citizens are main drivers of the federal conversation around AI.
 
 ## Reproducibility
 
@@ -208,6 +208,6 @@ Gemini correctly classified all passing mention labels (recall = 1). However, it
     
 [^2]: [01_getrequest.ipynb — Data Collection Script](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/01_getrequest.ipynb)
     
-[^3]: [02_llmjudge.ipynb — LLM Classification Script](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/02_llmjudge.ipynb)
+[^3]: [02_llmlabelrun.ipynb — LLM Classification Script](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/scripts/02_llmlabelrun.ipynb)
     
 [^4]: [final_validation.csv — Validation Dataset](https://github.com/4am1r/ComputingFinal_FederalRegister/blob/main/data/final_validation.csv)

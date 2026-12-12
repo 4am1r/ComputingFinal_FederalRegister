@@ -110,16 +110,22 @@ A simple notebook-first workflow is:
 
 ### Current run order
 
-Replace this example with your actual files:
+**Data collection (already run; do not rerun)**
 
-1. 01_get_request.ipynb (scripts)
-2. 02_llmlabelrun.ipynb (scripts)
-3. 03a_Analysis_by_Administration.ipynb (notebooks)
-4. 03a_Analysis_by_Agency.ipynb (notebooks)
-5. 03a_Analysis_by_Label.ipynb(notebooks)
-6. 04_Validation.ipynb (notebooks)
+These notebooks document how the dataset was built. Their outputs are committed in `data/` as a fixed snapshot accessed on November 16, 2026. Rerunning them would query the live Federal Register API and call Gemini, changing the dataset.
 
-**COMMENT**: We left the files in the scripts folder as .ipynb types as they are only ran once (to obtain the data and use LLM-as-judge processes), and extra context through text chunks is helpful for reproducibility. The files in the notebook folder contain analysis text chunks, so they require being kept as .ipynb files.
+1. `scripts/01_getrequest.ipynb` — collects AI-related rules from the Federal Register API
+2. `notebooks/01.5_llmjudgesample.ipynb` — tests the Gemini labeling prompt on a sample
+3. `scripts/02_llmlabelrun.ipynb` — extracts keyword passages and labels all rules with Gemini
+
+**Analysis (run in this order from the committed data)**
+
+4. `notebooks/03a_Analysis_by_Administration.ipynb`
+5. `notebooks/03b_Analysis_by_Agency.ipynb`
+6. `notebooks/03c_Analysis_by_Label.ipynb`
+7. `notebooks/04_Validation.ipynb`
+
+**Note**: We left the files in the scripts folder as .ipynb types as they are only ran once (to obtain the data and use LLM-as-judge processes), and extra context through text chunks is helpful for reproducibility. The files in the notebook folder contain analysis text chunks, so they require being kept as .ipynb files.
 
 ## Working together with GitHub
 
@@ -168,19 +174,16 @@ Complete this section during the repository-setup lab.
 - **Coverage:** All rules from January 2017 to October 2026 that included AI-related keywords ("artificial intelligence," "machine learning," "automated decision," "deep learning," and "large language model") in their body text.
 - **What may be committed:** Datasets obtained through GET request
 - **What must stay outside GitHub:** Individual .env files containing API keys, and entire rules without keyword filtering
-- **How a new reader can obtain or reconstruct the data:** Follow 01_getrequest.ipynb notebook in repository
+- **How a new reader can obtain or reconstruct the data:** The committed CSVs in `data/` are the fixed snapshot used for all results (accessed November 16, 2026). The collection steps are documented in `scripts/01_getrequest.ipynb` and `scripts/02_llmlabelrun.ipynb`; rerunning them would query live data and produce a different dataset.
 
-Never commit passwords, API keys, tokens, `.env` files, private data, or files
-you do not have permission to share. The template ignores `data/raw/` and
-`data/private/`, but a `.gitignore` rule is not a substitute for checking every
-commit.
+Never commit passwords, API keys, tokens, `.env` files, private data, or files you do not have permission to share. The template ignores `data/raw/` and `data/private/`, but a `.gitignore` rule is not a substitute for checking every commit.
 
 ## Results and interpretation
 
 Complete this section as the analysis develops.
 
 - **Main finding:** Out of the 223 rules in the Federal Register that mentioned artificial intelligence, 80 (or 36%) of the rules mentioned it primarily in addressing a public comment.
-- **Evidence:** 03b_Analysis_by_Agency
+- **Evidence:** notebooks/03b_Analysis_by_Agency.ipynb
 - **Validation:** The human labelers agreed most of the time, ranging between 73-80%. The agreement looked the best between Coder 1 and Coder 2 (agreement = 0.8, kappa = 0.69) and Coder 3 and Gemini (agreement = 0.8, kappa = 0.62). Gemini didn't do as well with the other two coders, agreeing 60-67% of the time (kappa = 0.38-0.43).
 - **Limitations:** The strict filtering in keyword searching may miss rules that do not contain our chosen keywords, yet still have implications for AI policy as a whole. Furthermore, since we only extracted 500 characters preceding and following each keyword, a rule labeled as a “passing mention” may still impact AI policy if the actual regulatory decision occurs several paragraphs after the keyword reference.
 - **Strongest claim supported:** There are observable differences in how artificial intelligence is described among agencies. A majority of the Department of Commerce's policies passed regarding AI are a means to regulate its development, a characteristic not shared among all agencies.
@@ -227,22 +230,22 @@ archival copy and offline backup; it is not a separate report.
 
 ### Final Individual Contributions
 **Aamir Haq**: Led Analysis by Agency, as well as website and repository organization.
-**Angela (AJ) Jiang**: Led Analysis by Administraion and Validation, as well as conducted LLM labeling
-**Jasmeet Khamba**: Led Analysis by Label, as well as created scripts for GET request and LLM labeling
+**Angela (AJ) Jiang**: Led Analysis by Administration and Validation, and conducted LLM labeling.
+**Jasmeet Khamba**: Led Analysis by Label and created scripts for GET requests and LLM labeling.
 
 ## Before submitting
 
-- [ ] Every teammate can clone and open the repository.
-- [ ] `uv sync --frozen` creates the supported environment.
-- [ ] The README gives the actual run order.
-- [ ] Important notebooks run from top to bottom in a fresh kernel.
-- [ ] Scripts can be run from the repository folder with their documented
+- [x] Every teammate can clone and open the repository.
+- [x] `uv sync --frozen` creates the supported environment.
+- [x] The README gives the actual run order.
+- [x] Important notebooks run from top to bottom in a fresh kernel.
+- [x] Scripts can be run from the repository folder with their documented
   command.
-- [ ] The website includes the required research, evidence, interpretation,
+- [x] The website includes the required research, evidence, interpretation,
   limitation, reproducibility, and reference sections.
-- [ ] Figures and reported values match the notebooks and scripts.
-- [ ] The GitHub Pages URL works in a signed-out browser.
-- [ ] A PDF snapshot of the website is ready as a presentation backup.
-- [ ] The data source, exclusions, and sharing limits are documented.
-- [ ] No credentials, restricted data, or accidental large files are present.
-- [ ] The final contribution of each team member is recorded.
+- [x] Figures and reported values match the notebooks and scripts.
+- [x] The GitHub Pages URL works in a signed-out browser.
+- [x] A PDF snapshot of the website is ready as a presentation backup.
+- [x] The data source, exclusions, and sharing limits are documented.
+- [x] No credentials, restricted data, or accidental large files are present.
+- [x] The final contribution of each team member is recorded.
